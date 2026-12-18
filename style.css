@@ -276,3 +276,16 @@ footer {
   }
   .reveal { opacity: 1 !important; transform: none !important; }
 }
+/* YouTube background video */
+.hero-video { overflow: hidden; pointer-events: none; }
+.hero-video iframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: 100vw;
+  height: 56.25vw;      /* 16:9 */
+  min-width: 177.78vh;
+  min-height: 100vh;
+  border: 0;
+}
