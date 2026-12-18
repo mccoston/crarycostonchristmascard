@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Website</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Thin bar at the top that fills as you scroll -->
+  <div class="progress" aria-hidden="true"></div>
+
+  <!-- ===== 1. VIDEO AT THE TOP ===== -->
+  <header class="hero">
+    <!-- Put your video in the assets folder and name it video.mp4 -->
+    <video class="hero-video" autoplay muted loop playsinline poster="assets/poster.jpg">
+      <source src="assets/video.mp4" type="video/mp4">
+    </video>
+
+    <div class="hero-text">
+      <h1>Your Title Here</h1>
+      <p>A short line that sets the mood.</p>
+    </div>
+
+    <button class="sound-toggle" type="button" aria-pressed="false">Sound on</button>
+    <div class="scroll-hint" aria-hidden="true">Scroll ↓</div>
+  </header>
+
+  <main>
+
+    <!-- ===== 2. TEXT SECTION ===== -->
+    <section class="intro">
+      <h2 class="reveal">About</h2>
+      <p class="reveal">
+        Write your main text here. This paragraph fades and slides into place as it
+        scrolls into view. Replace it with whatever story you want to tell.
+      </p>
+      <p class="reveal">
+        Add as many paragraphs as you like — each one with class="reveal" will
+        animate in on its own.
+      </p>
+    </section>
+
+    <!-- ===== 3. SCROLL STORY: photo changes as you scroll the text ===== -->
+    <section class="story" data-active="1">
+      <div class="story-media">
+        <figure class="story-photo is-active" data-step="1">
+          <img src="assets/photo1.jpg" alt="Describe photo 1">
+        </figure>
+        <figure class="story-photo" data-step="2">
+          <img src="assets/photo2.jpg" alt="Describe photo 2">
+        </figure>
+        <figure class="story-photo" data-step="3">
+          <img src="assets/photo3.jpg" alt="Describe photo 3">
+        </figure>
+      </div>
+
+      <div class="story-steps">
+        <article class="step" data-step="1">
+          <div class="step-card">
+            <span class="step-num">01</span>
+            <h3>First moment</h3>
+            <p>As this card reaches the middle of the screen, photo 1 is shown.</p>
+          </div>
+        </article>
+        <article class="step" data-step="2">
+          <div class="step-card">
+            <span class="step-num">02</span>
+            <h3>Second moment</h3>
+            <p>Keep scrolling — the photo and background color change to match.</p>
+          </div>
+        </article>
+        <article class="step" data-step="3">
+          <div class="step-card">
+            <span class="step-num">03</span>
+            <h3>Third moment</h3>
+            <p>Add more steps by copying a card and a matching photo with the next number.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== 4. PHOTO GALLERY ===== -->
+    <section class="gallery-section">
+      <h2 class="reveal">Gallery</h2>
+      <div class="gallery">
+        <figure class="reveal"><img src="assets/photo4.jpg" alt="Describe photo 4"></figure>
+        <figure class="reveal"><img src="assets/photo5.jpg" alt="Describe photo 5"></figure>
+        <figure class="reveal"><img src="assets/photo6.jpg" alt="Describe photo 6"></figure>
+        <figure class="reveal"><img src="assets/photo7.jpg" alt="Describe photo 7"></figure>
+        <figure class="reveal"><img src="assets/photo8.jpg" alt="Describe photo 8"></figure>
+        <figure class="reveal"><img src="assets/photo9.jpg" alt="Describe photo 9"></figure>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Your Name</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

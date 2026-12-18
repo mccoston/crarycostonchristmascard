@@ -1,0 +1,278 @@
+/* =========================================================
+   Easy-to-change settings
+   ========================================================= */
+:root {
+  --text: #f4f1ea;
+  --muted: #b9b3a6;
+  --accent: #e8a33d;
+
+  /* Background colors for each step of the scroll story */
+  --story-1: #1c2430;
+  --story-2: #2f1f2b;
+  --story-3: #1f2e26;
+
+  --bg: #111317;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.7;
+  font-size: 1.1rem;
+}
+
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.15; }
+
+/* =========================================================
+   Scroll progress bar
+   ========================================================= */
+.progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: var(--accent);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--progress, 0));
+  z-index: 100;
+}
+
+/* =========================================================
+   1. Video hero
+   ========================================================= */
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: #000;
+}
+
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.75);
+}
+
+.hero-text {
+  position: relative;
+  padding: 0 1.5rem;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+}
+.hero-text h1 { font-size: clamp(2.5rem, 8vw, 6rem); }
+.hero-text p  { font-size: clamp(1rem, 2.2vw, 1.4rem); color: var(--text); opacity: 0.9; }
+
+.sound-toggle {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+.sound-toggle:hover { background: rgba(0, 0, 0, 0.6); }
+
+.scroll-hint {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  translate: -50% 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  animation: bob 2s ease-in-out infinite;
+}
+@keyframes bob { 50% { transform: translateY(8px); } }
+
+/* =========================================================
+   2. Text section
+   ========================================================= */
+.intro {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 8rem 1.5rem;
+}
+.intro h2 { font-size: clamp(2rem, 5vw, 3.2rem); margin-bottom: 1.5rem; color: var(--accent); }
+.intro p  { margin-bottom: 1.5rem; color: var(--muted); }
+
+/* =========================================================
+   3. Scroll story (sticky photo that swaps)
+   ========================================================= */
+.story {
+  --story-bg: var(--story-1);
+  background: var(--story-bg);
+  transition: background-color 0.8s ease;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  padding: 0 4vw;
+}
+.story[data-active="2"] { --story-bg: var(--story-2); }
+.story[data-active="3"] { --story-bg: var(--story-3); }
+
+.story-media {
+  position: sticky;
+  top: 10vh;
+  height: 80vh;
+  margin: 10vh 0;
+}
+
+.story-photo {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #2a2d33;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 0.8s ease, transform 1.2s ease;
+}
+.story-photo.is-active { opacity: 1; transform: scale(1); }
+
+.story-steps { padding: 30vh 0; }
+
+.step {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0.25;
+  transition: opacity 0.5s ease;
+}
+.step.is-active { opacity: 1; }
+.step-num { color: var(--accent); font-size: 0.9rem; letter-spacing: 0.2em; }
+.step h3  { font-size: clamp(1.8rem, 3.5vw, 2.6rem); margin: 0.5rem 0 1rem; }
+.step p   { color: var(--muted); max-width: 28rem; }
+
+/* =========================================================
+   4. Gallery
+   ========================================================= */
+.gallery-section { padding: 8rem 4vw; }
+.gallery-section h2 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  text-align: center;
+  margin-bottom: 3rem;
+  color: var(--accent);
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.gallery figure {
+  aspect-ratio: 4 / 5;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #2a2d33;
+}
+.gallery img { transition: transform 0.6s ease; }
+.gallery figure:hover img { transform: scale(1.08); }
+
+footer {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* =========================================================
+   SCROLL ANIMATIONS
+   Modern browsers: pure CSS scroll-driven animations.
+   ========================================================= */
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(60px) scale(0.96); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes hero-exit {
+  to { transform: scale(1.2); filter: brightness(0.25) blur(6px); }
+}
+@keyframes hero-text-exit {
+  to { opacity: 0; transform: translateY(-120px); }
+}
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+@supports (animation-timeline: view()) {
+  /* Progress bar follows page scroll */
+  .progress {
+    animation: grow linear both;
+    animation-timeline: scroll(root);
+  }
+
+  /* Video zooms, darkens and blurs as you scroll past it */
+  .hero-video {
+    animation: hero-exit linear both;
+    animation-timeline: view();
+    animation-range: exit 0% exit 100%;
+  }
+  .hero-text {
+    animation: hero-text-exit linear both;
+    animation-timeline: view();
+    animation-range: exit -20% exit 40%;
+  }
+
+  /* Text and gallery photos slide in as they enter the screen */
+  .reveal {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+  }
+}
+
+/* Older browsers: script.js adds .no-scroll-timeline and toggles .is-visible */
+.no-scroll-timeline .reveal {
+  opacity: 0;
+  transform: translateY(60px) scale(0.96);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.no-scroll-timeline .reveal.is-visible { opacity: 1; transform: none; }
+
+/* =========================================================
+   Phones
+   ========================================================= */
+@media (max-width: 800px) {
+  .story { grid-template-columns: 1fr; gap: 0; padding: 0 1rem; }
+  .story-media { top: 0; height: 55vh; margin: 0 -1rem; z-index: 0; }
+  .story-photo { border-radius: 0; }
+  .story-steps { padding: 0 0 20vh; position: relative; z-index: 1; }
+  .step { min-height: 70vh; justify-content: flex-end; opacity: 1; }
+  .step-card {
+    background: rgba(17, 19, 23, 0.85);
+    backdrop-filter: blur(8px);
+    padding: 1.25rem;
+    border-radius: 12px;
+  }
+  .step p { max-width: none; }
+}
+
+/* Respect people who turn off motion in their device settings */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal { opacity: 1 !important; transform: none !important; }
+}
