@@ -1,15 +1,18 @@
 // ---------------------------------------------------------
-// 1. Sound on/off button for the video
-//    (Browsers only autoplay video when it starts muted.)
+// 1. Sound on/off button for the YouTube video
 // ---------------------------------------------------------
-const video = document.querySelector('.hero-video');
+const ytFrame = document.querySelector('.hero-video iframe');
 const soundBtn = document.querySelector('.sound-toggle');
+let muted = true;
 
 soundBtn.addEventListener('click', () => {
-  video.muted = !video.muted;
-  soundBtn.textContent = video.muted ? 'Sound on' : 'Sound off';
-  soundBtn.setAttribute('aria-pressed', String(!video.muted));
-  if (!video.muted) video.play();
+  muted = !muted;
+  ytFrame.contentWindow.postMessage(
+    JSON.stringify({ event: 'command', func: muted ? 'mute' : 'unMute', args: [] }),
+    '*'
+  );
+  soundBtn.textContent = muted ? 'Sound on' : 'Sound off';
+  soundBtn.setAttribute('aria-pressed', String(!muted));
 });
 
 // ---------------------------------------------------------
