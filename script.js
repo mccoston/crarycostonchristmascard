@@ -9,6 +9,7 @@ const gate = document.querySelector('.intro-gate');
 let muted = true;
 
 function sendToVideo(func) {
+  if (!ytFrame) return;
   ytFrame.contentWindow.postMessage(
     JSON.stringify({ event: 'command', func: func, args: [] }),
     '*'
@@ -19,17 +20,24 @@ function setSound(on) {
   muted = !on;
   sendToVideo(on ? 'unMute' : 'mute');
   if (on) sendToVideo('playVideo');
-  soundBtn.textContent = on ? 'Sound off' : 'Sound on';
-  soundBtn.setAttribute('aria-pressed', String(on));
+  if (soundBtn) {
+    soundBtn.textContent = on ? 'Sound off' : 'Sound on';
+    soundBtn.setAttribute('aria-pressed', String(on));
+  }
 }
 
-gate.addEventListener('click', () => {
-  setSound(true);
-  gate.classList.add('is-hidden');
-  document.body.classList.remove('is-locked');
-});
+// The opening screen is optional: this only runs if the page has one
+if (gate) {
+  gate.addEventListener('click', () => {
+    setSound(true);
+    gate.classList.add('is-hidden');
+    document.body.classList.remove('is-locked');
+  });
+} else if (soundBtn) {
+  soundBtn.textContent = 'Sound on';
+}
 
-soundBtn.addEventListener('click', () => setSound(muted));
+if (soundBtn) soundBtn.addEventListener('click', () => setSound(muted));
 
 // ---------------------------------------------------------
 // 2. Scroll story: switch the photo + background
@@ -50,7 +58,7 @@ const storyObserver = new IntersectionObserver((entries) => {
   });
 }, { rootMargin: '-45% 0px -45% 0px' });
 
-steps.forEach((step) => storyObserver.observe(step));
+if (story) steps.forEach((step) => storyObserver.observe(step));
 
 // ---------------------------------------------------------
 // 3. Fallback for browsers without CSS scroll-driven animations
@@ -75,6 +83,7 @@ if (!supportsScrollTimeline) {
   // Progress bar
   const bar = document.querySelector('.progress');
   const updateBar = () => {
+    if (!bar) return;
     const max = document.documentElement.scrollHeight - innerHeight;
     bar.style.setProperty('--progress', max > 0 ? scrollY / max : 0);
   };
