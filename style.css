@@ -401,3 +401,33 @@ body.is-locked { overflow: hidden; }
   .lightbox-prev, .lightbox-next { top: auto; bottom: 1rem; translate: none; }
   .lightbox-caption { bottom: 1.9rem; }
 }
+/* =========================================================
+   Link list (white text)
+   ========================================================= */
+.link-list {
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+}
+.link-list li {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.link-list li:first-child {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.link-list a {
+  display: block;
+  padding: 0.9rem 0;
+  color: #fff;
+  text-decoration: none;
+  transition: color 0.2s ease, padding-left 0.2s ease;
+}
+.link-list a::after {
+  content: " →";
+  opacity: 0.6;
+}
+.link-list a:hover,
+.link-list a:focus-visible {
+  color: var(--accent);
+  padding-left: 0.5rem;
+}
